@@ -1841,25 +1841,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         linear-gradient(100deg, rgba(255,255,255,.96) 0%, rgba(255,253,249,.93) 24%, rgba(251,246,239,.85) 45%, rgba(242,232,222,.54) 72%, rgba(230,213,196,.38) 100%),
         linear-gradient(0deg, rgba(246,239,232,.5), transparent 28%, rgba(255,255,255,.08));
     }
-    #hero .hero-motion-controls {
-      position: absolute; right: 24px; bottom: 12px; z-index: 2;
-      display: flex; align-items: center; justify-content: flex-end; gap: 12px;
-      font-family: inherit; font-size: 11px; color: #655447;
-    }
-    #hero .hero-motion-source { color: inherit; text-underline-offset: 3px; }
-    #hero .hero-motion-toggle {
-      min-height: 36px; display: inline-flex; align-items: center; gap: 6px;
-      padding: 0 11px; border: 1px solid rgba(77,54,35,.2); border-radius: 99px;
-      color: #594331; background: rgba(255,255,255,.9); cursor: pointer;
-      font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.2;
-    }
-    #hero .hero-motion-toggle[hidden] { display: none; }
-    #hero .hero-motion-toggle-icon { display: grid; place-items: center; width: 12px; }
-    #hero .hero-motion-toggle:focus-visible, #hero .hero-motion-source:focus-visible { outline: 2px solid #7a5236; outline-offset: 4px; }
     @media (max-width: 768px) {
       #hero .hero-motion::after { background: linear-gradient(110deg, rgba(255,255,255,.96), rgba(250,244,236,.83) 65%, rgba(238,223,207,.72)); }
-      #hero .hero-motion-controls { right: 16px; bottom: 6px; gap: 9px; font-size: 10px; }
-      #hero .hero-motion-toggle { min-height: 44px; }
     }
     @media (prefers-reduced-motion: reduce) { #hero .hero-motion-video { transition: none; } }
 </style>
@@ -1935,13 +1918,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <li><strong>생성 이미지 검수</strong> — 셰프복 기준 이미지를 확정하고, 캐릭터를 유지하며 다른 배경과 구도로 확장</li>
       </ul>
     </div>
-  </div>
-  <div class="hero-motion-controls">
-    <a class="hero-motion-source" href="https://www.bitelab.co.kr/" target="_blank" rel="noopener noreferrer">배경 영상 · BITELAB 공식 사이트</a>
-    <button class="hero-motion-toggle" type="button" hidden>
-      <span class="hero-motion-toggle-icon" aria-hidden="true"></span>
-      <span class="hero-motion-toggle-label">배경 재생</span>
-    </button>
   </div>
 </section>
 
@@ -3423,18 +3399,11 @@ if (nav && navToggle) {
   const hero = document.querySelector('#hero');
   const layer = hero?.querySelector('.hero-motion');
   const video = layer?.querySelector('video');
-  const button = hero?.querySelector('.hero-motion-toggle');
-  if (!video || !button || !video.canPlayType('video/mp4')) return;
-  const label = button.querySelector('.hero-motion-toggle-label');
-  const icon = button.querySelector('.hero-motion-toggle-icon');
+  if (!video || !video.canPlayType('video/mp4')) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let requested = !reduced.matches;
   let inView = !('IntersectionObserver' in window);
   let attempt = 0;
-  const paint = () => {
-    label.textContent = requested ? '배경 멈추기' : '배경 재생';
-    icon.textContent = requested ? 'Ⅱ' : '▶';
-  };
   const sync = () => {
     const token = ++attempt;
     const shouldPlay = requested && inView && !document.hidden;
@@ -3448,24 +3417,15 @@ if (nav && navToggle) {
       if (token !== attempt) return;
       requested = false;
       layer.classList.remove('is-moving');
-      paint();
     });
   };
   video.addEventListener('playing', () => layer.classList.add('is-ready'), { once: true });
   video.addEventListener('error', () => {
     requested = false;
     layer.classList.remove('is-ready', 'is-moving');
-    button.hidden = true;
-  });
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    requested = !requested;
-    paint();
-    sync();
   });
   reduced.addEventListener('change', event => {
     requested = !event.matches;
-    paint();
     sync();
   });
   document.addEventListener('visibilitychange', sync);
@@ -3475,7 +3435,6 @@ if (nav && navToggle) {
       sync();
     }, { threshold: .05 }).observe(hero);
   }
-  paint();
   sync();
 })();
 </script>
