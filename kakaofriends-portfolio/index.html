@@ -2028,7 +2028,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h1 class="hero-title">캐릭터의 매력을 콘텐츠로 풀고,<br class="br-pc"> 팬 반응을 다음 기획에 반영합니다.</h1>
       <div class="hero-divider"></div>
       <ul class="hero-checks">
-        <li><strong>캐릭터 IP × 트렌드</strong> — 본편을 밈으로 재편집한 ‘래퍼 타노스’ 릴스 <strong>435만 조회</strong></li>
+        <li><strong>캐릭터 IP × 트렌드</strong> — 원작 장면의 흐름에 맞춰 밈을 붙인 ‘치즈가 그리는대로!’ 릴스 <strong>274만 조회</strong></li>
         <li><strong>공식 SNS 운영</strong> — 유튜브⁠·⁠인스타 두 채널 합산 주 4편, <strong>8개월 100편 이상</strong></li>
         <li><strong>반응 기반 개선</strong> — 캐릭터 배역 고정 후 평균 시청 지속률 <strong>69 → 72.8%</strong></li>
         <li><strong>기획부터 발행까지</strong> — 소재 회의⁠·⁠영상 제작⁠·⁠제작팀 협업⁠·⁠홍보 일정 조율</li>
@@ -2049,8 +2049,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="metric-label">유튜브⁠·⁠인스타 두 채널 합산 주 4편<br>8개월간 기획⁠·⁠발행</div>
     </div>
     <div class="metric-item">
-      <div class="metric-num">274만</div>
-      <div class="metric-label">'치즈가 그리는대로!' 릴스 조회수<br>밈 숏폼 평균 30만 채널 기준</div>
+      <div class="metric-num">435만</div>
+      <div class="metric-label">'래퍼 타노스의 과거' 릴스 조회수<br>밈 숏폼 평균 30만 채널 기준</div>
     </div>
     <div class="metric-item">
       <div class="metric-num">69% → 72.8%</div>
@@ -2757,6 +2757,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="kd-sec kd-media">
           <div class="modal-section-title">Contents</div>
             <div class="modal-showcase">
+            <a class="modal-showcase-item" href="https://www.instagram.com/reel/DFFISwEv5pl/" target="_blank"><img src="bbang-gihun-thumb.png" alt="래퍼 타노스의 과거"><div class="play-btn"><span>▶</span></div></a>
             <a class="modal-showcase-item" href="https://www.instagram.com/reel/DJlhVdpvVAf/" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/reel4_치즈그리는대로.jpg" alt="치즈가 그리는대로"><div class="play-btn"><span>▶</span></div></a>
             <a class="modal-showcase-item" href="https://www.youtube.com/shorts/Y3GrSc4yins" target="_blank"><img src="https://img.youtube.com/vi/Y3GrSc4yins/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
             <a class="modal-showcase-item" href="https://www.youtube.com/shorts/bsrmfz9NMqI" target="_blank"><img src="https://img.youtube.com/vi/bsrmfz9NMqI/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
@@ -2765,6 +2766,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <a class="modal-showcase-item" href="https://www.youtube.com/shorts/pXPPpYAoa6A" target="_blank"><img src="https://img.youtube.com/vi/pXPPpYAoa6A/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
             <a class="modal-showcase-item" href="https://www.youtube.com/shorts/aMOR3xQszik" target="_blank"><img src="https://img.youtube.com/vi/aMOR3xQszik/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
           </div>
+        </div>
+        <div class="kd-sec">
+          <div class="modal-section-title">대표 릴스 — '래퍼 타노스의 과거' 435만</div>
+          <ul class="modal-list">
+            <li><strong>구성:</strong> 기존 에피소드 장면을 재조립해 만든 패러디 릴스 (생성 AI 미사용)</li>
+            <li><strong>결과:</strong> 조회수 <strong>435만</strong>, 좋아요 15만 — 채널 역대 최고 (밈 숏폼 평균 30만 채널 기준)</li>
+          </ul>
         </div>
         <div class="kd-sec">
           <div class="modal-section-title">대표 릴스 — '치즈가 그리는대로!' 274만</div>
@@ -3364,7 +3372,7 @@ if (ctaSection) {
 }
 
 /* ── 지표 카운트업 (보이면 실행, 완전히 사라지면 리셋) ── */
-const metricTargets = ['100편+', '274만', '69% → 72.8%'];
+const metricTargets = ['100편+', '435만', '69% → 72.8%'];
 const metricItems = document.querySelectorAll('.metric-item');
 let metricsAnimated = false;
 let metricRafIds = [];
@@ -3388,7 +3396,7 @@ function animateMetrics() {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
       if (index === 0) el.textContent = `${Math.round(100 * eased)}편+`;
-      if (index === 1) el.textContent = `${Math.round(274 * eased)}만`;
+      if (index === 1) el.textContent = `${Math.round(435 * eased)}만`;
       if (index === 2) el.textContent = `69% → ${(69 + 3.8 * eased).toFixed(1)}%`;
       if (t < 1) metricRafIds.push(requestAnimationFrame(draw)); else el.textContent = target;
     };
