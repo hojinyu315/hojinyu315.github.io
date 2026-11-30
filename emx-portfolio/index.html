@@ -1726,13 +1726,26 @@ nav .logo, .hero-wordmark {
 @media(max-width:640px){.ba-triplet,.ba-credits{grid-template-columns:1fr}.ba-pair{gap:7px}.ba-frame figcaption{padding:8px;font-size:.82rem}}
 
   
-    /* 제작 정보(길이·시간·크레딧) */
-    .prod-spec { display:grid; grid-template-columns: 92px 1fr; gap:10px 16px; margin:16px 0 0; padding:18px 20px; background: var(--kl-card); border-radius:12px; font-size:14px; line-height:1.6; }
-    .prod-spec dt { color: var(--kl-sub); font-weight:600; }
-    .prod-spec dd { margin:0; color: var(--kl-text); }
-    .prod-spec dd strong { font-weight:700; }
+    /* 제작 정보(길이·시간·크레딧) — 검정 카드 + 큰 숫자 */
+    .prod-card { margin:18px 0 0; padding:22px 24px 20px; background:#111; color:#fff; border-radius:14px; }
+    .prod-head { font-size:12px; font-weight:700; letter-spacing:1.5px; color:rgba(255,255,255,0.55); margin-bottom:14px; }
+    .prod-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+    .prod-stats .ps { display:flex; flex-direction:column; gap:4px; padding:0 18px; border-left:1px solid rgba(255,255,255,0.16); }
+    .prod-stats .ps:first-child { padding-left:0; border-left:none; }
+    .ps-k { font-size:12px; color:rgba(255,255,255,0.6); }
+    .ps-v { font-family:'Outfit', var(--font, sans-serif); font-size:30px; font-weight:700; line-height:1.15; letter-spacing:-0.5px; color:#fff; }
+    .ps-s { font-size:12px; color:rgba(255,255,255,0.6); }
+    .prod-rows { margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.16); display:flex; flex-direction:column; gap:8px; }
+    .prod-rows .pr { display:grid; grid-template-columns:92px 1fr; gap:16px; font-size:14px; line-height:1.6; }
+    .pr-k { color:rgba(255,255,255,0.6); font-weight:600; }
+    .pr-v { color:rgba(255,255,255,0.92); }
     .prod-spec-note { margin:8px 0 0; font-size:12px; color: var(--kl-sub); }
-    @media (max-width: 768px) { .prod-spec { grid-template-columns: 72px 1fr; padding:16px; font-size:13px; } }
+    @media (max-width: 768px) {
+      .prod-card { padding:18px 16px; }
+      .prod-stats .ps { padding:0 10px; }
+      .ps-v { font-size:22px; }
+      .prod-rows .pr { grid-template-columns:1fr; gap:2px; font-size:13px; }
+    }
 
   </style>
 <!-- Embedded Poppins subset: font license
@@ -2296,12 +2309,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <a class="modal-showcase-item" style="grid-column:1/3; grid-row:2; aspect-ratio:unset; height:160px;" href="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20이미지.jpeg" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20이미지.jpeg" alt="AI 씬 생성" style="width:100%; height:100%; object-fit:cover; object-position:center 65%; display:block;"><span style="position:absolute; bottom:8px; left:8px; background:rgba(0,0,0,0.6); color:#fff; font-size:10px; font-weight:600; padding:3px 8px; border-radius:4px; letter-spacing:0.3px;">Gemini 수정</span></a>
             <a class="modal-showcase-item" style="grid-column:3; grid-row:1/3; aspect-ratio:unset; height:364px; display:block;" href="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20릴스2.png" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20릴스2.png" alt="최종 릴스" style="width:100%; height:100%; object-fit:cover; object-position:center 32%; display:block;"><span style="position:absolute; bottom:8px; left:8px; background:rgba(0,0,0,0.6); color:#fff; font-size:10px; font-weight:600; padding:3px 8px; border-radius:4px; letter-spacing:0.3px;">최종 영상</span></a>
           </div>
-          <dl class="prod-spec">
-            <dt>길이</dt><dd>25초 · 9컷 · 전 장면 생성 AI</dd>
-            <dt>제작 시간</dt><dd>약 <strong>2일</strong></dd>
-            <dt>생성 횟수</dt><dd>컷당 이미지 3~4회, 영상화 2~3회 시도 후 원본에 가장 가까운 결과 선택</dd>
-            <dt>크레딧</dt><dd>약 <strong>400~600 크레딧</strong> (추정)</dd>
-          </dl>
+          <div class="prod-card">
+            <div class="prod-head">제작 정보</div>
+            <div class="prod-stats"><div class="ps"><span class="ps-k">길이</span><span class="ps-v">25초</span><span class="ps-s">9컷 · 전 장면 생성 AI</span></div><div class="ps"><span class="ps-k">제작 시간</span><span class="ps-v">약 2일</span></div><div class="ps"><span class="ps-k">크레딧</span><span class="ps-v">400~600</span><span class="ps-s">추정</span></div></div>
+            <div class="prod-rows"><div class="pr"><span class="pr-k">생성 횟수</span><span class="pr-v">컷당 이미지 3~4회, 영상화 2~3회 시도 후 원본에 가장 가까운 결과 선택</span></div></div>
+          </div>
           <p class="prod-spec-note">회사 계정 작업이라 기록이 없어, 현재 Higgsfield 단가 기준으로 추정했습니다.</p>
         </div>
         <div class="kd-sec">
@@ -2634,12 +2646,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <li><strong>AI가 필요한 곳:</strong> 노트 속 브레인롯 캐릭터 그림과 실제로 변한 캐릭터 모습을 생성 AI로 제작하고,<br class="br-pc">그림 부분은 After Effects로 기존 장면에 합성. 기존 방식으로는 3주 이상 걸려 유행을 놓치기 때문</li>
             <li><strong>결과:</strong> 조회수 <strong>274만</strong>, 좋아요 11.9만 (밈 숏폼 평균 30만 채널 기준)</li>
           </ul>
-          <dl class="prod-spec">
-            <dt>길이</dt><dd>16초</dd>
-            <dt>제작 시간</dt><dd>약 <strong>2일</strong> (AI 생성⁠·⁠영상화 1일, After Effects 합성 1일)</dd>
-            <dt>생성 과정</dt><dd>나노바나나⁠·⁠Gemini로 그림⁠·⁠변한 캐릭터 생성 → Kling 영상화 (약 6회 시도) → After Effects 합성 → 편집</dd>
-            <dt>크레딧</dt><dd>약 <strong>150~250 크레딧</strong> (추정)</dd>
-          </dl>
+          <div class="prod-card">
+            <div class="prod-head">제작 정보</div>
+            <div class="prod-stats"><div class="ps"><span class="ps-k">길이</span><span class="ps-v">16초</span></div><div class="ps"><span class="ps-k">제작 시간</span><span class="ps-v">약 2일</span><span class="ps-s">AI 1일 + After Effects 1일</span></div><div class="ps"><span class="ps-k">크레딧</span><span class="ps-v">150~250</span><span class="ps-s">추정</span></div></div>
+            <div class="prod-rows"><div class="pr"><span class="pr-k">생성 과정</span><span class="pr-v">나노바나나⁠·⁠Gemini로 그림⁠·⁠변한 캐릭터 생성 → Kling 영상화 (약 6회 시도) → After Effects 합성 → 편집</span></div></div>
+          </div>
           <p class="prod-spec-note">회사 계정 작업이라 기록이 없어, 현재 Higgsfield 단가 기준으로 추정했습니다.</p>
         </div>
         <div class="kd-sec">
@@ -2856,13 +2867,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="kd-sec">
           <div class="modal-section-title">기본정보</div>
           <p class="kd-summary">미술관에서 그림을 보던 남자가 손을 뻗어 그림 속으로 들어가는 <strong>29초 세로 영상</strong><br>단계마다 기준을 정해 직접 검토⁠·⁠승인하고, 생성과 3D 작업은 AI 에이전트가 실행</p>
-          <dl class="prod-spec">
-            <dt>길이</dt><dd>29초 · 세로 · 8컷</dd>
-            <dt>제작 기간</dt><dd>약 <strong>2주</strong></dd>
-            <dt>크레딧</dt><dd>약 <strong>1,100 크레딧</strong> (Higgsfield)</dd>
-            <dt>생성 도구</dt><dd>이미지 나노바나나 Pro⁠·⁠GPT Image / 영상 Kling⁠·⁠Seedance⁠·⁠MAGI-2<br>소리 Seed Audio⁠·⁠Sound Effects / 3D Blender⁠·⁠Tripo</dd>
-            <dt>생성 후 보정</dt><dd>어긋난 부분만 부분 합성(셔츠⁠·⁠팔), 시작 프레임 기준으로 색⁠·⁠피부톤 맞춤,<br class="br-pc">미술관 잔향에 맞춘 효과음 믹스, CapCut 최종 편집</dd>
-          </dl>
+          <div class="prod-card">
+            <div class="prod-head">제작 정보</div>
+            <div class="prod-stats"><div class="ps"><span class="ps-k">길이</span><span class="ps-v">29초</span><span class="ps-s">세로 · 8컷</span></div><div class="ps"><span class="ps-k">제작 기간</span><span class="ps-v">약 2주</span></div><div class="ps"><span class="ps-k">크레딧</span><span class="ps-v">약 1,100</span><span class="ps-s">Higgsfield</span></div></div>
+            <div class="prod-rows"><div class="pr"><span class="pr-k">생성 도구</span><span class="pr-v">이미지 나노바나나 Pro⁠·⁠GPT Image / 영상 Kling⁠·⁠Seedance⁠·⁠MAGI-2<br>소리 Seed Audio⁠·⁠Sound Effects / 3D Blender⁠·⁠Tripo</span></div><div class="pr"><span class="pr-k">생성 후 보정</span><span class="pr-v">어긋난 부분만 부분 합성(셔츠⁠·⁠팔), 시작 프레임 기준으로 색⁠·⁠피부톤 맞춤, <br class="br-pc">미술관 잔향에 맞춘 효과음 믹스, CapCut 최종 편집</span></div></div>
+          </div>
         </div>
         <div class="kd-sec kd-media">
           <div class="modal-section-title">Contents</div>
