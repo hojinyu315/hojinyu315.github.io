@@ -1751,7 +1751,9 @@ nav .logo, .hero-wordmark {
       /* 원본 → 생성·합성 비교 */
     .ba-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0 0; }
     .ba-pair figure { margin:0; }
-    .ba-pair img { display:block; width:100%; aspect-ratio:5/4; object-fit:cover; border-radius:10px; }
+    .ba-pair img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; }
+    .ba-pair .ba-row-cap { grid-column:1/-1; margin-top:-2px; font-size:13px; font-weight:700; color:var(--dark, #111); }
+    .ba-pair .ba-row-cap span { display:block; margin-top:2px; font-weight:400; font-size:12px; color:var(--kl-sub); }
     .ba-pair figcaption { margin-top:8px; font-size:13px; font-weight:700; color:var(--dark, #111); }
     .ba-pair figcaption span { display:block; margin-top:2px; font-weight:400; font-size:12px; color:var(--kl-sub); }
     .ba-note { margin:10px 0 0; font-size:14px; line-height:1.65; }
@@ -2336,6 +2338,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div class="ba-pair">
             <figure><img src="cheese-before.jpg" alt="원본 에피소드 장면" loading="lazy"><figcaption>원본 장면<span>기존 에피소드 속 치즈가 노트에 그리는 장면</span></figcaption></figure>
             <figure><img src="cheese-after.jpg" alt="Gemini로 만든 그림을 After Effects로 합성한 장면" loading="lazy"><figcaption>생성 + 합성<span>Gemini로 그림 생성 → After Effects로 손⁠·⁠팔과 합성</span></figcaption></figure>
+          </div>
+          <div class="ba-pair">
+            <figure><img src="cheese-morph-1.jpg" alt="노트 그림대로 변한 캐릭터 영상화 장면 1" loading="lazy"></figure>
+            <figure><img src="cheese-morph-2.jpg" alt="노트 그림대로 변한 캐릭터 영상화 장면 2" loading="lazy"></figure>
+            <div class="ba-row-cap">영상화<span>노트에 그린 대로 변한 캐릭터 — 나노바나나⁠·⁠Gemini로 생성 → Kling 영상화</span></div>
           </div>
           <p class="ba-note">노트 속 그림만 Gemini로 새로 만들고,<br class="br-pc">After Effects로 원본의 글씨 쓰는 손⁠·⁠팔과 자연스럽게 이어지도록 합성했습니다.</p>
           <div class="prod-card">
